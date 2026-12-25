@@ -392,13 +392,16 @@ uint64_t ecnt_avs_handler(uint32_t r1, uint32_t r2, uint32_t r3)
 			
 				/* New for Freq Scaling */
 	    case AVS_OP_FREQ_DYN_ADJ:
-             en7523_armpll_set(r3);
-             return ECNT_SIP_E_NOT_SUPPORTED;
+             return en7523_armpll_set(r3) ? ECNT_SIP_E_INVALID_PARAM : ECNT_SIP_E_SUCCESS;
 
 				/* Get current clock frequency */
 	    case AVS_OP_GET_FREQ:	
              oriarmpll = curr_armpll_clk_get();
              return oriarmpll;				
+
+				/* Report maximum valid OPP index (18 = 1400 MHz on EN7581/AN7583) */
+	    case AVS_OP_GET_MAX_OPP:
+             return (uint64_t)(cpu_freq_last - 1);
 			
 		default:
 			printf("Warning : ecnt_avs_handler r1 not support\n");
