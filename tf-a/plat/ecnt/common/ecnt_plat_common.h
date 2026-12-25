@@ -28,6 +28,7 @@
 #define CPU_FREQ_OP
 #define AVS_OP_FREQ_DYN_ADJ    (0xddddddd1)
 #define AVS_OP_GET_FREQ    (0xddddddd2)
+#define AVS_OP_GET_MAX_OPP (0xddddddd3)
 struct atf_arg_t {
 	unsigned int atf_magic;
 	unsigned int tee_support;
