@@ -509,6 +509,12 @@ int an7552_bootup_clk_src_switch(enum e_cpu_freq cpuFreq)
 int en7523_armpll_set(enum e_cpu_freq cpuFreq)
 {
     unsigned int val;
+
+    if ((unsigned int)cpuFreq >= (unsigned int)cpu_freq_last) {
+        printf("ERROR: cpuFreq index %u out of range (max %u)\n",
+               (unsigned int)cpuFreq, (unsigned int)(cpu_freq_last - 1));
+        return -1;
+    }
 #if 0	//YMC mark for new AVS FW
     AVS_STATUS_T ret;
 
